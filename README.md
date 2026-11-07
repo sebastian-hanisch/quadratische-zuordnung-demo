@@ -54,7 +54,7 @@ Alle Zahlen stehen in `tests/test_claims.py` (die Aufzählung ist deterministisc
 
 - **Tests** (`pytest tests/`): **103 Tests**, rund anderthalb Minuten (Windows, Python 3.14). Handwerte (Handbeispiel, Distanzen, Lawler-Matrix an `n = 3`, Zählung des Flusses), Eigenschaften (Tausch-`Δ` gegen Neuberechnung, Kosten unter Rasterautomorphismen invariant, jedes globale Optimum ist ein lokales, die Einzugsgebiete decken alle `n!` Starts, der skalare Abstieg gleicht dem vektorisierten, Zahl der Optima ein Vielfaches der Automorphismen), Orakel (die Aufzählung als Referenz; `scipy.optimize.quadratic_assignment` als unabhängiger Löser, nur mit `requirements-dev.txt`), Randfälle (`n` = 2 und 3, Fluss null, vollständiger Fluss, Zwillinge, Einzelzeile, Seeds und Starts an den Grenzen, `n = 9` hinter dem Knopf), Verdikte an handgesetzten Werten, Abbildungen (feste Achsenbereiche, Datenzahl), PDF, Rauchtest und Pfade der App, Layout (Presets, jede Reglerwirkung), Footer und Laufzeit-Importe. `test_claims.py` rechnet jede Zahl dieser README nach (etwa 80 s, davon `n = 9` allein 65 s).
 - **Kopie:** ein Test vergleicht die Zufallsquelle mit `lpl_rng.py` der Leiterplatte-Demo (gleiche Zahlenfolge), sofern das Schwester-Repo nebenan liegt.
-- **Nicht getestet:** Zeiten; kein Mutationstest (nicht Teil des Ablaufs); Linux-CI: grün (102 Tests bestanden, 1 übersprungen, Python 3.12; letzter Lauf auf `main`).
+- **Nicht getestet:** Zeiten; kein Mutationstest (nicht Teil des Ablaufs); Linux-CI: grün (102 bestanden, 1 übersprungen, Python 3.12; letzter Lauf auf `main`).
 
 ## Dateistruktur
 
