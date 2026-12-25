@@ -72,7 +72,7 @@ Weiter unten: **fünf Experimente** (**🔬**), **🚧 Wo die Annahmen enden** u
 with st.expander("So funktioniert es", expanded=True):
     st.markdown(
         """
-1. **Die Halle:** `n` Plätze auf einem Raster (Abstand = Anzahl der Schritte, waagerecht plus senkrecht), `n` Bauteile (IC, Kondensator, Widerstand), eine Netzliste. Jedes Paar in einem Netz bekommt den Fluss 1.
+1. **Die Halle:** `n` Plätze auf einem Raster (Abstand = Anzahl der Schritte, waagerecht plus senkrecht), `n` Bauteile (IC, Kondensator, Widerstand), eine Netzliste. Jedes Netz zählt für jedes seiner Paare 1: der Fluss eines Paars ist die Zahl seiner gemeinsamen Netze.
 2. **Die Kosten:** Summe über alle Paare von Fluss mal Abstand der beiden Plätze. Eine **Anordnung** ist eine Zuordnung der Bauteile zu den Plätzen: `n!` Möglichkeiten.
 3. **Der Tausch:** zwei Bauteile vertauschen ihre Plätze. Die Änderung der Kosten (`Δ`) steht in einer Formel über die übrigen `n − 2` Bauteile, ohne alles neu zu rechnen.
 4. **Das lokale Optimum:** eine Anordnung, bei der kein Tausch die Kosten senkt. Ein **steilster Abstieg** nimmt jeweils den besten Tausch, bis keiner mehr hilft.
@@ -252,8 +252,7 @@ Das Paar $(a, b)$ selbst ändert sich nicht, weil $D$ symmetrisch ist. Ein Tausc
 
 **Bahnen.** Eine Permutation $\sigma$ der Plätze, die alle Abstände erhält ($D_{\sigma(j)\sigma(l)} = D_{jl}$), bildet jede Anordnung auf eine gleich gute ab. Die Gruppe dieser Spiegelungen und Drehungen hat 4 oder 8 Elemente; die Zahlen „je Bahn“ sind die Zahlen der Anordnungen geteilt durch diese Zahl.
 
-**Literatur.** T. C. Koopmans, M. Beckmann: *Assignment problems and the location of economic activities*, Econometrica 25 (1957), und E. L. Lawler: *The quadratic assignment problem*, Management Science 9 (1963), für die beiden Formen (Angaben aus der Fachliteratur übernommen, hier nicht nachgelesen);
-R. E. Burkard, E. Çela, P. M. Pardalos, L. S. Pitsoulis: *The quadratic assignment problem*, im Handbook of Combinatorial Optimization (1998), als Überblick (nicht eingesehen). Die Zahlen dieser Demo sind eigene Rechnungen.
+**Literatur.** R. E. Burkard, E. Çela, P. M. Pardalos, L. S. Pitsoulis: *The Quadratic Assignment Problem*, Handbook of Combinatorial Optimization (gelesen in der Berichtsfassung). Die Einleitung nennt T. C. Koopmans und M. Beckmann (Econometrica 25, 1957) als Ursprung des Problems mit Fluss- und Abstandsmatrix und E. L. Lawler (Management Science 9, 1963) für die allgemeinere Form. Die Zahlen dieser Demo sind eigene Rechnungen.
         """
     )
 

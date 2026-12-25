@@ -83,6 +83,18 @@ def test_the_nine_component_preset_instance():
     assert ls.success == pytest.approx(0.1757, abs=1e-4)
 
 
+def test_the_seed_35_instance_with_nine_components_and_the_nets_inside_a_group():
+    """README: die Seed-35-Instanz mit neun Bauteilen hat 320 optimale Anordnungen und einen Erfolg von 92,6 %; in den Netzlisten der 20 festen Seeds liegen 64 % (n = 6), 56 % (n = 8), 62 % (n = 9)
+    der Netze ganz in einer Dreiergruppe."""
+    ls = L.landscape(I.make_instance(9, 35))
+    assert ls.n_opt == 320 and ls.success == pytest.approx(0.9262, abs=1e-4)
+    shares = []
+    for n in (6, 8, 9):
+        nets = [net for seed in C.SWEEP_SEEDS for net in I.make_instance(n, seed).nets]
+        shares.append(round(100 * sum(len({i // C.GROUP for i in net}) == 1 for net in nets) / len(nets)))
+    assert len(C.SWEEP_SEEDS) == 20 and shares == [64, 56, 62]
+
+
 def test_the_counts_in_the_texts():
     """Texte: n! für n = 4, 6, 8, 9 (24, 720, 40 320, 362 880), 12! = 479 001 600, 15 Tausche bei n = 6, 28 bei n = 8; Rasterautomorphismen 2×2 und 3×3: 8, 2×3 und 2×4: 4."""
     assert [math.factorial(n) for n in C.SIZES] == [24, 720, 40320, 362880] and C.n_text(math.factorial(12)) == "479 001 600"

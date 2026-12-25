@@ -1,6 +1,6 @@
 """Instanz: Bauteile, Netzliste, Fluss und Abstände der Plätze (Raster, Manhattan). Alle Zufallsentscheidungen über SplitMix64.
 
-Jedes Paar von Bauteilen in einem Netz zählt einen Fluss von 1 (Clique, ganzzahlig); die Flussmatrix F ist symmetrisch mit Diagonale 0. Die Plätze liegen auf einem Raster, D ist der Manhattan-Abstand."""
+Jedes Netz zählt für jedes seiner Paare 1 (Clique), der Fluss eines Paars ist die Zahl seiner gemeinsamen Netze (ganzzahlig); die Flussmatrix F ist symmetrisch mit Diagonale 0. Die Plätze liegen auf einem Raster, D ist der Manhattan-Abstand."""
 
 from dataclasses import dataclass
 from itertools import combinations
