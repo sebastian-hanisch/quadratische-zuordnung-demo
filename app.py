@@ -69,6 +69,17 @@ Weiter unten: **fünf Experimente** (**🔬**), **🚧 Wo die Annahmen enden** u
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/was-wohin-in-der-halle-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Bauteile sollen auf die Plätze eines Rasters. Manche sind miteinander verbunden, und je näher zwei verbundene Bauteile sitzen, desto billiger. Eine **Tauschsuche** vertauscht zwei Bauteile, solange es dadurch besser wird. Sie kann an einer Anordnung stehen bleiben, an der kein einzelner Tausch hilft, obwohl es eine bessere gibt. So eine Anordnung heißt **lokales Optimum**. Bei bis zu neun Bauteilen rechnet die Demo alle Anordnungen durch und zählt, wie oft das passiert. Es ist ein vereinfachtes Modell mit erfundenen Verbindungen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/was-wohin-in-der-halle-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert es", expanded=True):
     st.markdown(
         """
@@ -235,6 +246,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/was-wohin-in-der-halle-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind der Fluss $F$ zwischen $n$ Bauteilen und der Abstand $D$ zwischen $n$ Plätzen. Gesucht ist die Anordnung $p$ mit den kleinsten Kosten. Ein lokales Optimum ist eine Anordnung, bei der kein Tausch zweier Bauteile die Kosten senkt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Bauteile und der Plätze |
+| $i$, $k$ | Bauteile |
+| $j$, $l$ | Plätze |
+| $F_{ik}$ | Fluss zwischen den Bauteilen $i$ und $k$ |
+| $D_{jl}$ | Abstand zwischen den Plätzen $j$ und $l$ |
+| $p_i$ | Platz des Bauteils $i$ |
+| $\Delta(p; a, b)$ | Änderung der Kosten, wenn die Bauteile $a$ und $b$ ihre Plätze tauschen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/was-wohin-in-der-halle-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Das Problem (Koopmans–Beckmann-Form).** Gegeben sind ein symmetrischer Fluss $F \in \mathbb{N}^{n \times n}$ zwischen den Bauteilen und ein symmetrischer Abstand $D \in \mathbb{N}^{n \times n}$ zwischen den Plätzen, beide mit Diagonale 0.
